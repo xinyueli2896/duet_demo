@@ -44,6 +44,7 @@ def model_meta(folder):
         "A3ctcaT":   ("Duet",                              0,  "Our Models"),
         "A1":        ("Duet w/o draft tokens",             1,  "Our Models"),
         "Dense":     ("Duet w/o MoE",                      2,  "Our Models"),
+        "C1":        ("Duet w/o draft tokens and MoE (cross-attention only)", 2.5, "Our Models"),
         "S-scratch": ("Single-stream (scratch)",           3,  "Internal Baselines"),
         "S1":        ("Single-stream (finetune)",          4,  "Internal Baselines"),
         "WSf":       ("Whole-song Generation",             5,  "External Baselines"),

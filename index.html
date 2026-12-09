@@ -168,13 +168,14 @@
     <p class="sub">We add <b>Duet w/o draft tokens and MoE</b>, which keeps only the bidirectional cross-stream attention: no draft tokens, and each layer keeps the backbone's own dense FFN instead of the mixture-of-experts. It is trained and evaluated with the same setup as the other variants, and its samples appear among <b>Our Models</b> in the demo below.</p>
     <div class="tblwrap">
     <table class="restbl">
-      <caption><b>Table 1.</b> General quality: corpus-pooled divergence from the ground-truth continuation (↓) over 92 held-out songs; each sample index pooled over all songs against the pooled reference, mean±std over the three samples. Bold: best per column. <sup>*</sup>: reported but not ranked. The new variant is highlighted.</caption>
+      <caption><b>Table 1.</b> General quality: corpus-pooled divergence from the ground-truth continuation (↓) over 92 held-out songs; each sample index pooled over all songs against the pooled reference, mean±std over the three samples. Bold: best per column. <sup>*</sup>: reported but not ranked. The new systems are highlighted.</caption>
       <thead><tr><th class="l">Group</th><th class="l">System</th><th>Pitch-class, both.</th><th>Onset grid, mel.</th><th>Onset grid, chd.</th><th>Duration, mel.</th><th>Duration, chd.</th></tr></thead>
       <tbody>
         <tr><td class="l grp">Ours</td><td class="l">Duet</td><td><b>0.0031</b>±0.0013</td><td><b>0.0009</b>±0.0002</td><td>0.0018±0.0009</td><td>0.0393±0.0019</td><td><b>0.0032</b>±0.0009</td></tr>
         <tr><td class="l grp"></td><td class="l ind">w/o MoE (dense)</td><td>0.0042±0.0004</td><td>0.0147±0.0004</td><td>0.0020±0.0008</td><td>0.0366±0.0009</td><td>0.0048±0.0017</td></tr>
         <tr><td class="l grp"></td><td class="l ind">w/o draft tokens</td><td>0.0065±0.0028</td><td>0.0143±0.0012</td><td><b>0.0015</b>±0.0010</td><td>0.0380±0.0019</td><td>0.0054±0.0033</td></tr>
         <tr class="new"><td class="l grp"></td><td class="l ind">w/o draft tokens and MoE <span class="newtag">NEW</span></td><td>0.0035±0.0009</td><td><b>0.0009</b>±0.0004</td><td>0.0018±0.0009</td><td>0.0345±0.0008</td><td>0.0033±0.0003</td></tr>
+        <tr class="new"><td class="l grp"></td><td class="l">Duet (expert-initialised) <span class="newtag">NEW</span></td><td>0.0036±0.0001</td><td>0.0113±0.0024</td><td>0.0017±0.0016</td><td>0.0333±0.0004</td><td>0.0031±0.0004</td></tr>
         <tr class="sep"><td class="l grp">Internal</td><td class="l">Single-stream (scratch)</td><td>0.0152±0.0041</td><td>0.0016±0.0002</td><td>0.0035±0.0019</td><td>0.0369±0.0015</td><td>0.0112±0.0042</td></tr>
         <tr><td class="l grp"></td><td class="l">Single-stream (finetuned)<sup>*</sup></td><td>0.0031±0.0006</td><td>0.0015±0.0003</td><td>0.0004±0.0002</td><td>0.0353±0.0012</td><td>0.0009±0.0002</td></tr>
         <tr class="sep"><td class="l grp">External</td><td class="l">Whole-Song Gen</td><td>0.0163±0.0077</td><td>0.0039±0.0003</td><td>0.0078±0.0035</td><td><b>0.0070</b>±0.0023</td><td>0.0124±0.0065</td></tr>

@@ -45,6 +45,7 @@ def model_meta(folder):
         "A1":        ("Duet w/o draft tokens",             1,  "Our Models"),
         "Dense":     ("Duet w/o MoE",                      2,  "Our Models"),
         "C1":        ("Duet w/o draft tokens and MoE (cross-attention only)", 2.5, "Our Models"),
+        "A3exp24p":  ("Duet (expert-initialised)",          2.7, "Our Models"),
         "S-scratch": ("Single-stream (scratch)",           3,  "Internal Baselines"),
         "S1":        ("Single-stream (finetune)",          4,  "Internal Baselines"),
         "WSf":       ("Whole-song Generation",             5,  "External Baselines"),
@@ -199,7 +200,7 @@ def model_variations(model_dir):
 def model_excluded(folder):
     if folder.endswith("_piano") or folder in IGNORE_MODELS: return True
     if folder in ("A3", "P-mc", "P-cm"): return True                 # drop refine + both Cascade directions
-    if re.match(r"A3", folder) and folder != "A3ctcaT": return True  # drop other A3* variants
+    if re.match(r"A3", folder) and folder not in ("A3ctcaT", "A3exp24p"): return True  # drop other A3* variants
     return False
 
 def co_models(run):

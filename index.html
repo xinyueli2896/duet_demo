@@ -104,9 +104,17 @@
   .grouphead:first-child{margin-top:2px}
   .err{color:var(--accent)}
   .addexp{background:var(--panel);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:20px 24px 22px;margin:0 0 30px;box-shadow:0 6px 20px rgba(30,40,30,.05)}
-  .addexp h2{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:0 0 4px}
+  .addexp h2{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:0}
   .addexp h3{font-family:var(--serif);font-weight:600;font-size:1.05rem;margin:18px 0 8px}
   .addexp .sub{margin-bottom:10px}
+  .addexp summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+  .addexp summary::-webkit-details-marker{display:none}
+  .addexp summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+  .addexp[open] summary::before{transform:rotate(45deg)}
+  .addexp summary::after{content:"Click to collapse";margin-left:auto;color:var(--dim);font:500 12px var(--sans)}
+  .addexp:not([open]) summary::after{content:"Click to expand"}
+  .addexp[open] summary{margin-bottom:6px}
+  .addexp h2{display:inline}
   .tblwrap{overflow-x:auto}
   .restbl{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
   .restbl caption{caption-side:top;text-align:left;color:var(--dim);font-size:13px;line-height:1.55;white-space:normal;padding-bottom:8px}
@@ -153,8 +161,8 @@
   <p class="sub">We introduce <b>DUET</b>, a framework that integrates two pretrained autoregressive models into a single Transformer whose architecture supports cross-stream communication at every layer, enabling coordinated generation of time-aligned output pairs.</p>
   <p class="sub">We present <b>DUET</b> alongside three ablations — <b>Duet w/o draft tokens</b> (dropping the draft-token mechanism), <b>Duet w/o MoE</b> (replacing the mixture-of-experts with a dense model), and <b>Duet w/o draft tokens and MoE</b> (cross-attention only; added after submission, see below) — and compare them against two <b>internal baselines</b> — single-stream Transformers trained from scratch and fine-tuned from a pretrained checkpoint — and two <b>external baselines</b>, Whole-Song Generation and the Anticipatory Music Transformer (references below). Each system generates continuations for <b>92 MIDIs</b> from the <b>POP909</b> test set, each with aligned <span style="color:var(--mel);font-weight:600">melody</span> and <span style="color:var(--chd);font-weight:600">chord</span> tracks: given a <b>5-bar prompt</b>, every model produces a <b>22-bar continuation</b> (<b>3 samples per song</b>; use &#10094; &#10095; to switch). The prompt is the shaded region on each piano roll — click anywhere on a roll or drag the playhead to start playing.</p>
   </div>
-  <section class="addexp" id="additional-experiments">
-    <h2>Additional experiments</h2>
+  <details class="addexp" id="additional-experiments" open>
+    <summary><h2>Additional experiments</h2></summary>
     <p class="sub">Results added after submission. They will be included in the revised paper. Generation samples from both new systems, <b>Duet w/o draft tokens and MoE</b> and <b>Duet (expert-initialised)</b>, are shown side by side with all other systems in the demo below, under <b>Our Models</b>, for every song.</p>
     <h3>Cross-attention-only ablation</h3>
     <p class="sub">We add <b>Duet w/o draft tokens and MoE</b>, which keeps only the bidirectional cross-stream attention: no draft tokens, and each layer keeps the backbone's own dense FFN instead of the mixture-of-experts. It is trained and evaluated with the same setup as the other variants, and its samples appear among <b>Our Models</b> in the demo below.</p>
@@ -212,7 +220,7 @@
     </table>
     </div>
     <p class="concl">With additional alignment techniques, DUET achieves largely comparable general quality, albeit with weaker coordination than the main model, highlighting the need to refine alignment between divergent representations.</p>
-  </section>
+  </details>
   <div id="tabs" class="tabs"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar"></aside>

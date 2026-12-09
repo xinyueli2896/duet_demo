@@ -120,7 +120,7 @@ function makeRow(parent, title, files, opts) {
         const x = X(n.time), w = Math.max(2.5, X(n.time + n.duration) - x), y = Y(n.midi) - nh / 2;
         const vf = Math.min(1, (n.velocity || 90) / 112);
         rr(g, x + 0.4, y + 0.4, w - 0.8, nh - 0.8, Math.min(nh * 0.35, 3));
-        g.fillStyle = rgba(col, 0.78 + 0.2 * vf); g.fill();
+        g.fillStyle = rgba(col, 0.85 + 0.15 * vf); g.fill();
         g.strokeStyle = rgba(deep, 0.95); g.lineWidth = 1.1; g.stroke();
       }
     }

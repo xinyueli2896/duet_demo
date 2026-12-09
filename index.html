@@ -164,11 +164,9 @@
   <details class="addexp" id="additional-experiments" open>
     <summary><h2>Additional experiments</h2></summary>
     <p class="sub">Results added after submission. They will be included in the revised paper. Generation samples from both new systems, <b>Duet w/o draft tokens and MoE</b> and <b>Duet (expert-initialised)</b>, are shown side by side with all other systems in the demo below, under <b>Our Models</b>, for every song.</p>
-    <h3>Cross-attention-only ablation</h3>
-    <p class="sub">We add <b>Duet w/o draft tokens and MoE</b>, which keeps only the bidirectional cross-stream attention: no draft tokens, and each layer keeps the backbone's own dense FFN instead of the mixture-of-experts. It is trained and evaluated with the same setup as the other variants, and its samples appear among <b>Our Models</b> in the demo below.</p>
     <div class="tblwrap">
     <table class="restbl">
-      <caption><b>Table 1.</b> General quality: corpus-pooled divergence from the ground-truth continuation (↓) over 92 held-out songs; each sample index pooled over all songs against the pooled reference, mean±std over the three samples. Bold: best per column. <sup>*</sup>: reported but not ranked. The new systems are highlighted.</caption>
+      <caption><b>Table 1.</b> General quality: corpus-pooled divergence from the ground-truth continuation (↓) over 92 held-out songs; each sample index pooled over all songs against the pooled reference, mean±std over the three samples. Bold: best per column. <sup>*</sup>: reported but not ranked. The two new systems are highlighted.</caption>
       <thead><tr><th class="l">Group</th><th class="l">System</th><th>Pitch-class, both.</th><th>Onset grid, mel.</th><th>Onset grid, chd.</th><th>Duration, mel.</th><th>Duration, chd.</th></tr></thead>
       <tbody>
         <tr><td class="l grp">Ours</td><td class="l">Duet</td><td><b>0.0031</b>±0.0013</td><td><b>0.0009</b>±0.0002</td><td>0.0018±0.0009</td><td>0.0393±0.0019</td><td><b>0.0032</b>±0.0009</td></tr>
@@ -184,42 +182,14 @@
     </table>
     </div>
     <figure>
-      <img src="fig/E1_prompt_fit_C1.png" alt="Per-song metric distributions for all systems, including Duet w/o draft tokens and MoE" loading="lazy">
-      <figcaption><b>Figure.</b> Per-song differences from the ground truth: pitch and onset fit per stream (a–d) and melody–chord coordination (e–h), now including <b>Duet w/o draft tokens and MoE</b>. Dashed line: reference (ground truth); diamonds: means; whiskers: 1.5 IQR; stars: best ranked mean.</figcaption>
+      <img src="fig/E1_prompt_fit_C1_exp.png" alt="Per-song metric distributions for all systems, including the two new systems" loading="lazy">
+      <figcaption><b>Figure.</b> Per-song differences from the ground truth: pitch and onset fit per stream (a–d) and melody–chord coordination (e–h), now including <b>Duet w/o draft tokens and MoE</b> and <b>Duet (expert-initialised)</b>. Dashed line: reference (ground truth); diamonds: means; whiskers: 1.5 IQR; stars: best ranked mean.</figcaption>
     </figure>
+    <h3>Cross-attention-only ablation</h3>
+    <p class="sub">We add <b>Duet w/o draft tokens and MoE</b>, which keeps only the bidirectional cross-stream attention: no draft tokens, and each layer keeps the backbone's own dense FFN instead of the mixture-of-experts. It is trained and evaluated with the same setup as the other variants, and its samples appear among <b>Our Models</b> in the demo below.</p>
     <p class="concl">The results suggest complementary roles: MoE alone primarily improves melodic contour, while draft tokens enhance melody–chord coordination with MoE but degrade it with a dense FFN (w/o MoE).</p>
     <h3>Expert-initialised DUET</h3>
-    <p class="sub">Our main model initialises both streams from identical copies of the pretrained backbone. To show that DUET does not require identical initialisation, we first finetune the backbone separately on melody-only and on chord-only data (same recipe as the single-stream baseline), then initialise each DUET stream from its own expert, with per-stream local modules and layer norms to align the two. Below it is compared with the main model on the same 92 held-out songs (mean over songs and 3 samples; bold marks a significant difference, p &lt; 0.05). Its samples appear as <b>Duet (expert-initialised)</b> among <b>Our Models</b> in the demo below.</p>
-    <div class="tblwrap">
-    <table class="restbl cmp">
-      <caption><b>Melody–chord coordination.</b></caption>
-      <thead><tr><th class="l">Metric</th><th>Duet</th><th>Duet (expert-initialised)</th><th class="l">Difference</th></tr></thead>
-      <tbody>
-        <tr><td class="l">Pitch consonance ↑</td><td><b>0.507</b></td><td>0.422</td><td class="l sig">p &lt; 0.01</td></tr>
-        <tr><td class="l">Chord-tone coverage ↑</td><td><b>0.614</b></td><td>0.562</td><td class="l sig">p &lt; 0.01</td></tr>
-        <tr><td class="l">Chord-tone ratio ↑</td><td><b>0.875</b></td><td>0.853</td><td class="l sig">p &lt; 0.01</td></tr>
-        <tr><td class="l">Tonal distance ↓</td><td><b>1.354</b></td><td>1.414</td><td class="l sig">p &lt; 0.01</td></tr>
-        <tr><td class="l">Coupling ↑</td><td><b>0.127</b></td><td>0.100</td><td class="l sig">p &lt; 0.01</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="tblwrap">
-    <table class="restbl cmp">
-      <caption><b>General quality and prompt fit.</b> JSD: divergence from the ground-truth continuation; prompt fit: similarity of the continuation to its prompt.</caption>
-      <thead><tr><th class="l">Metric</th><th>Duet</th><th>Duet (expert-initialised)</th><th class="l">Difference</th></tr></thead>
-      <tbody>
-        <tr><td class="l">Harmonic-rhythm JSD ↓</td><td>0.149</td><td>0.163</td><td class="l sig">n.s.</td></tr>
-        <tr><td class="l">Onset-grid JSD, melody ↓</td><td>0.087</td><td>0.087</td><td class="l sig">n.s.</td></tr>
-        <tr><td class="l">Onset-grid JSD, chord ↓</td><td><b>0.058</b></td><td>0.085</td><td class="l sig">p &lt; 0.05</td></tr>
-        <tr><td class="l">Duration JSD, melody ↓</td><td>0.125</td><td>0.118</td><td class="l sig">n.s.</td></tr>
-        <tr><td class="l">Duration JSD, chord ↓</td><td>0.119</td><td>0.128</td><td class="l sig">n.s.</td></tr>
-        <tr><td class="l">Pitch JSD vs. prompt, melody ↓</td><td><b>0.135</b></td><td>0.169</td><td class="l sig">p &lt; 0.05</td></tr>
-        <tr><td class="l">Onset similarity vs. prompt, melody ↑</td><td><b>0.875</b></td><td>0.861</td><td class="l sig">p &lt; 0.05</td></tr>
-        <tr><td class="l">Pitch JSD vs. prompt, chord ↓</td><td>0.084</td><td>0.088</td><td class="l sig">n.s.</td></tr>
-        <tr><td class="l">Onset similarity vs. prompt, chord ↑</td><td><b>0.950</b></td><td>0.921</td><td class="l sig">p &lt; 0.05</td></tr>
-      </tbody>
-    </table>
-    </div>
+    <p class="sub">Our main model initialises both streams from identical copies of the pretrained backbone. To show that DUET does not require identical initialisation, we first finetune the backbone separately on melody-only and on chord-only data (same recipe as the single-stream baseline), then initialise each DUET stream from its own expert, with per-stream local modules and layer norms to align the two. It is reported in Table 1 and the figure but not ranked. Its samples appear as <b>Duet (expert-initialised)</b> among <b>Our Models</b> in the demo below.</p>
     <p class="concl">With additional alignment techniques, DUET achieves largely comparable general quality, albeit with weaker coordination than the main model, highlighting the need to refine alignment between divergent representations.</p>
   </details>
   <div id="tabs" class="tabs"></div>

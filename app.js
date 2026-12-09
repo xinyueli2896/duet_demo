@@ -4,7 +4,7 @@
    variations, a draggable playhead + time readout. */
 
 const _cv = (n,f)=>{const v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return v||f;};
-const ROLE_COLORS = { melody: _cv("--mel","#c2772a"), chord: _cv("--chd","#2f6a78"), other: _cv("--other","#9a8f7d"), condition: _cv("--other","#9a8f7d") };
+const ROLE_COLORS = { melody: _cv("--mel-note","#ff2a6d"), chord: _cv("--chd-note","#00a6ff"), other: _cv("--other","#9a8f7d"), condition: _cv("--other","#9a8f7d") };
 function maxSimul(notes) {
   const ev = []; notes.forEach(n => { ev.push([n.time, 1]); ev.push([n.time + n.duration, -1]); });
   ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -120,7 +120,7 @@ function makeRow(parent, title, files, opts) {
         const x = X(n.time), w = Math.max(2.5, X(n.time + n.duration) - x), y = Y(n.midi) - nh / 2;
         const vf = Math.min(1, (n.velocity || 90) / 112);
         rr(g, x + 0.4, y + 0.4, w - 0.8, nh - 0.8, Math.min(nh * 0.35, 3));
-        g.fillStyle = rgba(col, 0.34 + 0.12 * vf); g.fill();
+        g.fillStyle = rgba(col, 0.78 + 0.2 * vf); g.fill();
         g.strokeStyle = rgba(deep, 0.95); g.lineWidth = 1.1; g.stroke();
       }
     }
